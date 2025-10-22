@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap');
+
+body {
+  font-family: 'Almarai', sans-serif;
+  background: #f7f7f7;
+  color: #222;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.header {
+  background: #b30000;
+  color: #fff;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.cart {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin: 20px;
+}
+
+.product {
+  background: #fff;
+  border-radius: 15px;
+  padding: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: relative;
+  transition: transform 0.3s;
+}
+
+.product:hover {
+  transform: translateY(-4px);
+}
+
+.photo img {
+  width: 100%;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.photo img:hover {
+  transform: scale(1.05);
+}
+
+.pack-title {
+  font-weight: bold;
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+.price {
+  color: #b30000;
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+.price .old {
+  text-decoration: line-through;
+  color: #666;
+  margin-right: 5px;
+}
+
+.price .promo {
+  color: #00aa00;
+}
+
+.btn {
+  background: #b30000;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 15px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #850000;
+}
+
+footer {
+  background: #222;
+  color: white;
+  padding: 10px;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+/* 🆕 شارة المنتج الجديد */
+.new-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: linear-gradient(135deg, #ff0000, #ff6600);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+/* 🧾 سلة المشتريات */
+#cart-page { 
+  display: none;
+  margin: 20px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  background: #eee;
+  margin: 5px;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.description {
+  background: #1a1a1a;
+  color: #f3f3f3;
+  border-radius: 15px;
+  padding: 15px 20px;
+  margin: 20px 0;
+  font-size: 15px;
+  line-height: 1.8;
+  text-align: center;
+  box-shadow: 0 0 8px rgba(255,0,0,0.3);
+}
+
+.description strong {
+  color: #ff4040;
+}
+
+.description .arabic {
+  font-family: "Almarai", sans-serif;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+/* 💻 تجاوب للهاتف */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .products {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .photo img {
+    border-radius: 10px;
+  }
+
+  .btn {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+}

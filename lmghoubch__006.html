@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lmghoubch__006 Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Almarai', sans-serif;
+      background: #f7f7f7;
+      color: #222;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    .header {
+      background: #b30000;
+      color: #fff;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .cart {
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin: 20px;
+    }
+
+    .product {
+      background: #fff;
+      border-radius: 15px;
+      padding: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .photo img {
+      width: 100%;
+      border-radius: 12px;
+      transition: 0.3s;
+    }
+
+    .photo img:hover {
+      transform: scale(1.04);
+    }
+
+    .pack-title {
+      font-weight: bold;
+      margin-top: 8px;
+      font-size: 16px;
+    }
+
+    .price {
+      color: #b30000;
+      font-weight: bold;
+      margin: 5px 0;
+    }
+
+    .btn {
+      background: #b30000;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 15px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #850000;
+    }
+
+    footer {
+      background: #222;
+      color: white;
+      padding: 10px;
+      font-size: 13px;
+      margin-top: 20px;
+    }
+
+    /* شارة "Nouveau" */
+    .new-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: linear-gradient(135deg, #ff0000, #ff6600);
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    #cart-page { display: none; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      background: #eee;
+      margin: 5px;
+      padding: 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body dir="rtl">
+  <div class="store">
+
+    <!-- 🔹 Header -->
+    <div class="header">
+      <div class="logo" id="go-home">LMGHOUBCH__006</div>
+      <div class="cart" id="open-cart">🛒 <span class="count">0</span></div>
+    </div>
+
+    <!-- 🏠 صفحة المتجر -->
+    <div id="shop-page">
+      <h1>LMGHOUBCH STORE</h1>
+      <p>Ultras Spirit · Sticker Drop — Marrakech</p>
+
+      <!-- 🔸 وصف -->
+      <div class="description">
+        <p>
+          <strong>Supporter du Kawkab, ça ne s’explique pas… ça se vit !</strong><br>
+          Nos stickers au design unique avec effet bombé sont faits pour les vrais fans :
+          résistants à l’eau, aux rayures, et sans laisser de traces. Parfaits pour ton ordi,
+          téléphone, scooter ou n’importe où tu veux afficher ton amour pour le KACM.
+        </p>
+        <p>🔴 <strong>Kawkab dialna, l’amour de la ville o d’l’histoire ! 🕌🔥</strong></p>
+      </div>
+
+      <div class="products">
+
+        <!-- Pack 16 -->
+        <div class="product">
+          <div class="photo"><img src="https://l.top4top.io/p_3579n4ff50.jpg" alt="Pack 16 Sticker"></div>
+          <div class="pack-title">Pack 16 Sticker</div>
+          <div class="price">20 د.م</div>
+          <button class="btn add-to-cart" data-name="Pack 16 Sticker" data-price="20">🛒 Ajouter au panier</button>
+        </div>
+
+        <!-- Pack 12 -->
+        <div class="product">
+          <div class="photo"><img src="https://i.top4top.io/p_3580vfk211.png" alt="Pack 12 Sticker"></div>
+          <div class="pack-title">Pack 12 Sticker</div>
+          <div class="price">15 د.م</div>
+          <button class="btn add-to-cart" data-name="Pack 12 Sticker" data-price="15">🛒 Ajouter au panier</button>
+        </div>
+
+        <!-- Premium Pack -->
+        <div class="product">
+          <div class="photo"><img src="https://h.top4top.io/p_3581sx69w0.png" alt="Premium Pack 31 Sticker"></div>
+          <div class="pack-title">💎 Premium Pack — 31 Stickers</div>
+          <div class="price"><span class="old">39 د.م</span> <span class="promo">29 د.م</span></div>
+          <button class="btn add-to-cart" data-name="Premium Pack (31 Stickers)" data-price="29">🛒 Ajouter au panier</button>
+        </div>
+
+        <!-- Bracelet KACM -->
+        <div class="product">
+          <div class="photo"><img src="https://i.top4top.io/p_3581j9yc31.jpg" alt="Bracelet KACM"></div>
+          <div class="pack-title">Bracelet KACM</div>
+          <div class="price">5 د.م</div>
+          <button class="btn add-to-cart" data-name="Bracelet KACM" data-price="5">🛒 Ajouter au panier</button>
+        </div>
+
+        <!-- Pack Koukabi Plus -->
+        <div class="product">
+          <div class="new-badge">🆕 Nouveau — إصدار خاص 2025</div>
+          <div class="photo"><img src="https://c.top4top.io/p_3581ofip20.png" alt="Pack Koukabi Plus"></div>
+          <div class="pack-title">🔥 Pack Koukabi Plus — 42 Stickers</div>
+          <div class="price">45 د.م</div>
+          <button class="btn add-to-cart" data-name="Pack Koukabi Plus (42 Stickers)" data-price="45">🛒 Ajouter au panier</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 🛒 سلة -->
+    <div id="cart-page">
+      <h1>🛍️ سلة مشترياتي</h1>
+      <div id="cart-items"></div>
+      <div id="total"></div>
+      <button id="checkout-btn" class="btn">إتمام الطلب عبر واتساب</button><br><br>
+      <button id="clear-cart" class="btn" style="background:#444;">🗑️ إفراغ السلة</button><br><br>
+      <button id="back-btn" class="btn" style="background:#333;">⬅ العودة للمتجر</button>
+    </div>
+
+    <footer>© Lmghoubch__006 — Marrakech 🇲🇦</footer>
+  </div>
+
+  <!-- سكريبت -->
+  <script>
+    const cartCount = document.querySelector('.count');
+    const addToCartButtons = document.querySelectorAll('.add-to-cart');
+    const shopPage = document.getElementById("shop-page");
+    const cartPage = document.getElementById("cart-page");
+    const openCart = document.getElementById("open-cart");
+    const goHome = document.getElementById("go-home");
+    const backBtn = document.getElementById("back-btn");
+    const clearCartBtn = document.getElementById("clear-cart");
+    const cartItemsDiv = document.getElementById("cart-items");
+    const totalDiv = document.getElementById("total");
+    const checkoutBtn = document.getElementById("checkout-btn");
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cartCount.textContent = cart.length;
+
+    addToCartButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.name;
+        const price = btn.dataset.price;
+        cart.push({ name, price });
+        localStorage.setItem("cart", JSON.stringify(cart));
+        cartCount.textContent = cart.length;
+        btn.textContent = '✅ تمت الإضافة';
+        btn.disabled = true;
+        setTimeout(() => {
+          btn.textContent = '🛒 Ajouter au panier';
+          btn.disabled = false;
+        }, 1500);
+      });
+    });
+
+    openCart.addEventListener("click", showCart);
+    backBtn.addEventListener("click", () => { cartPage.style.display = "none"; shopPage.style.display = "block"; });
+    goHome.addEventListener("click", () => { cartPage.style.display = "none"; shopPage.style.display = "block"; });
+
+    function showCart() {
+      shopPage.style.display = "none";
+      cartPage.style.display = "block";
+      const items = JSON.parse(localStorage.getItem("cart")) || [];
+      cartItemsDiv.innerHTML = "";
+      totalDiv.innerHTML = "";
+      let total = 0;
+
+      if (items.length === 0) {
+        cartItemsDiv.innerHTML = "<p>سلتك فارغة حاليا 😅</p>";
+        checkoutBtn.style.display = "none";
+        clearCartBtn.style.display = "none";
+      } else {
+        checkoutBtn.style.display = "block";
+        clearCartBtn.style.display = "block";
+        items.forEach((item, index) => {
+          cartItemsDiv.innerHTML += `
+            <div class="cart-item">
+              <span>${item.name}</span>
+              <span>${item.price} د.م</span>
+              <button onclick="removeItem(${index})">❌</button>
+            </div>`;
+          total += parseFloat(item.price);
+        });
+        totalDiv.innerHTML = `<h3>المجموع: ${total} د.م</h3>`;
+      }
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      cartCount.textContent = cart.length;
+      showCart();
+    }
+
+    clearCartBtn.addEventListener("click", () => {
+      if (confirm("هل أنت متأكد من إفراغ السلة؟")) {
+        cart = [];
+        localStorage.setItem("cart", JSON.stringify(cart));
+        cartCount.textContent = 0;
+        showCart();
+      }
+    });
+
+    checkoutBtn.addEventListener("click", () => {
+      const items = JSON.parse(localStorage.getItem("cart")) || [];
+      let message = "السلام عليكم، أريد إتمام الطلب:\n\n";
+      let total = 0;
+      items.forEach(item => {
+        message += `• ${item.name} — ${item.price} د.م\n`;
+        total += parseFloat(item.price);
+      });
+      message += `\nالمجموع: ${total} د.م`;
+      const phone = "212632376024";
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank");
+    });
+  </script>
+</body>
+</html>
